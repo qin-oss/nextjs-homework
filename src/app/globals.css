@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@200..900&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* ==========================================================================
+   全局字号基准：整体上调一档
+   刻意不缩放 html 的根字号 —— Tailwind 的间距 / 圆角 / 尺寸都基于 rem，
+   放大根字号会连带把密集工作台的 padding 与固定高度一起撑大导致溢出。
+   这里只改字号，不动间距。固定像素字号类在文件末尾统一覆盖。
+   ========================================================================== */
+@theme {
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 17px;
+  --text-lg: 19px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-4xl: 38px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-pen: var(--pen);
+  --color-pen-soft: var(--pen-soft);
+  --color-correct: var(--correct);
+  --color-wrong: var(--wrong);
+  --color-paper-line: var(--paper-line);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --shadow-2xs: 0 1px 2px 0 oklch(0.4 0.04 258 / 0.05);
+  --shadow-xs: 0 1px 2px 0 oklch(0.4 0.04 258 / 0.06), 0 1px 3px -1px oklch(0.4 0.04 258 / 0.06);
+  --shadow-sm: 0 1px 2px 0 oklch(0.4 0.04 258 / 0.06), 0 6px 16px -10px oklch(0.4 0.04 258 / 0.16);
+  --shadow-md: 0 2px 4px -1px oklch(0.4 0.04 258 / 0.06), 0 12px 28px -16px oklch(0.4 0.04 258 / 0.2);
+  --shadow-lg: 0 4px 8px -2px oklch(0.4 0.04 258 / 0.07), 0 20px 40px -20px oklch(0.4 0.04 258 / 0.22);
+  --shadow-xl: 0 8px 16px -4px oklch(0.4 0.04 258 / 0.08), 0 28px 56px -24px oklch(0.4 0.04 258 / 0.24);
+  --shadow-2xl: 0 12px 32px -8px oklch(0.4 0.04 258 / 0.18), 0 40px 80px -32px oklch(0.4 0.04 258 / 0.28);
+}
+
+:root {
+  --background: oklch(0.9760 0.0035 252.0000);
+  --foreground: oklch(0.2450 0.0180 255.0000);
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0.2050 0.0160 255.0000);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.2050 0.0160 255.0000);
+  --primary: oklch(0.4700 0.1250 258.0000);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.9600 0.0050 252.0000);
+  --secondary-foreground: oklch(0.3400 0.0200 255.0000);
+  --muted: oklch(0.9600 0.0050 252.0000);
+  --muted-foreground: oklch(0.5450 0.0160 256.0000);
+  --accent: oklch(0.9530 0.0090 252.0000);
+  --accent-foreground: oklch(0.2500 0.0180 255.0000);
+  --destructive: oklch(0.5350 0.1900 25.0000);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.9150 0.0060 252.0000);
+  --input: oklch(0.9350 0.0060 252.0000);
+  --ring: oklch(0.4700 0.1250 258.0000);
+  --chart-1: oklch(0.4700 0.1250 258.0000);
+  --chart-2: oklch(0.5800 0.1000 200.0000);
+  --chart-3: oklch(0.5600 0.1100 155.0000);
+  --chart-4: oklch(0.7200 0.1400 78.0000);
+  --chart-5: oklch(0.5350 0.1850 25.0000);
+  --sidebar: oklch(0.9820 0.0030 252.0000);
+  --sidebar-foreground: oklch(0.3400 0.0180 255.0000);
+  --sidebar-primary: oklch(0.4700 0.1250 258.0000);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.9530 0.0090 252.0000);
+  --sidebar-accent-foreground: oklch(0.2500 0.0180 255.0000);
+  --sidebar-border: oklch(0.9200 0.0060 252.0000);
+  --sidebar-ring: oklch(0.4700 0.1250 258.0000);
+  --paper-line: oklch(0.4700 0.1250 258.0000 / 0.05);
+  --pen: oklch(0.3350 0.0520 258.0000);
+  --pen-soft: oklch(0.5150 0.0380 258.0000);
+  --correct: oklch(0.5150 0.1100 155.0000);
+  --wrong: oklch(0.5300 0.1850 25.0000);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.2679 0.0036 106.6427);
+  --foreground: oklch(0.8074 0.0142 93.0137);
+  --card: oklch(0.2679 0.0036 106.6427);
+  --card-foreground: oklch(0.9818 0.0054 95.0986);
+  --popover: oklch(0.3085 0.0035 106.6039);
+  --popover-foreground: oklch(0.9211 0.0040 106.4781);
+  --primary: oklch(0.6600 0.1100 258.0000);
+  --primary-foreground: oklch(0.1700 0.0200 258.0000);
+  --secondary: oklch(0.3000 0.0060 255.0000);
+  --secondary-foreground: oklch(0.9200 0.0060 250.0000);
+  --muted: oklch(0.2900 0.0060 255.0000);
+  --muted-foreground: oklch(0.7400 0.0120 255.0000);
+  --accent: oklch(0.3000 0.0100 255.0000);
+  --accent-foreground: oklch(0.9600 0.0050 250.0000);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.3618 0.0101 255.0000);
+  --input: oklch(0.4336 0.0113 255.0000);
+  --ring: oklch(0.6600 0.1100 258.0000);
+  --chart-1: oklch(0.6600 0.1100 258.0000);
+  --chart-2: oklch(0.6800 0.0900 200.0000);
+  --chart-3: oklch(0.6600 0.1000 155.0000);
+  --chart-4: oklch(0.7600 0.1200 78.0000);
+  --paper-line: oklch(0.6600 0.1100 258.0000 / 0.08);
+  --pen: oklch(0.8700 0.0300 258.0000);
+  --pen-soft: oklch(0.7200 0.0250 258.0000);
+  --correct: oklch(0.7600 0.1100 155.0000);
+  --wrong: oklch(0.7000 0.1600 25.0000);
+  --chart-5: oklch(0.6400 0.1500 25.0000);
+  --sidebar: oklch(0.2357 0.0040 255.0000);
+  --sidebar-foreground: oklch(0.8500 0.0100 250.0000);
+  --sidebar-primary: oklch(0.6600 0.1100 258.0000);
+  --sidebar-primary-foreground: oklch(0.1700 0.0200 258.0000);
+  --sidebar-accent: oklch(0.2900 0.0100 255.0000);
+  --sidebar-accent-foreground: oklch(0.9200 0.0060 250.0000);
+  --sidebar-border: oklch(0.3300 0.0100 255.0000);
+  --sidebar-ring: oklch(0.6600 0.1100 258.0000);
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+
+  }
+  body {
+    @apply bg-background text-foreground text-base font-sans antialiased;
+    background-image:
+      radial-gradient(1100px 520px at 8% -8%, oklch(0.55 0.13 262 / 0.2), transparent 62%),
+      radial-gradient(880px 460px at 96% 2%, oklch(0.62 0.1 195 / 0.18), transparent 60%),
+      radial-gradient(760px 420px at 78% 96%, oklch(0.78 0.13 78 / 0.16), transparent 62%),
+      radial-gradient(680px 380px at 4% 92%, oklch(0.62 0.12 18 / 0.11), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@utility mark-wrong {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--wrong);
+  text-underline-offset: 4px;
+}
+
+@utility card-paper {
+  @apply rounded-2xl border border-border/70 bg-card;
+  box-shadow:
+    0 1px 2px 0 oklch(0.4 0.04 45 / 0.05),
+    0 16px 36px -24px oklch(0.4 0.04 45 / 0.22);
+}
+
+/** 列表项、内嵌小卡片：更轻的轮廓，悬停有上浮反馈 */
+@utility card-soft {
+  @apply rounded-xl border border-border/60 bg-card;
+  transition:
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+/** 图标容器：不裸放图标 */
+@utility icon-chip {
+  @apply flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary;
+}
+
+/* ==========================================================================
+   彩色笔色板：阅卷台上那盒笔 —— 靛蓝钢笔、青碧荧光笔、琥珀便签、
+   石绿批注、玫红重点、紫罗兰标记、湛蓝天光、黄绿记号。
+   用法：容器加 .tone-*，内部元素取 var(--tone) / var(--tone-soft) / var(--tone-line)
+   ========================================================================== */
+
+.tone-indigo {
+  --tone: oklch(0.47 0.125 258);
+  --tone-soft: oklch(0.47 0.125 258 / 0.1);
+  --tone-line: oklch(0.47 0.125 258 / 0.26);
+  --tone-ink: oklch(0.36 0.11 258);
+}
+.tone-teal {
+  --tone: oklch(0.52 0.09 195);
+  --tone-soft: oklch(0.52 0.09 195 / 0.11);
+  --tone-line: oklch(0.52 0.09 195 / 0.26);
+  --tone-ink: oklch(0.4 0.08 198);
+}
+.tone-emerald {
+  --tone: oklch(0.53 0.11 158);
+  --tone-soft: oklch(0.53 0.11 158 / 0.11);
+  --tone-line: oklch(0.53 0.11 158 / 0.26);
+  --tone-ink: oklch(0.41 0.09 158);
+}
+.tone-amber {
+  --tone: oklch(0.66 0.14 74);
+  --tone-soft: oklch(0.72 0.14 74 / 0.15);
+  --tone-line: oklch(0.66 0.14 74 / 0.3);
+  --tone-ink: oklch(0.48 0.11 68);
+}
+.tone-rose {
+  --tone: oklch(0.56 0.17 18);
+  --tone-soft: oklch(0.56 0.17 18 / 0.1);
+  --tone-line: oklch(0.56 0.17 18 / 0.26);
+  --tone-ink: oklch(0.44 0.15 18);
+}
+.tone-violet {
+  --tone: oklch(0.54 0.14 305);
+  --tone-soft: oklch(0.54 0.14 305 / 0.1);
+  --tone-line: oklch(0.54 0.14 305 / 0.26);
+  --tone-ink: oklch(0.42 0.12 305);
+}
+.tone-sky {
+  --tone: oklch(0.58 0.12 236);
+  --tone-soft: oklch(0.58 0.12 236 / 0.1);
+  --tone-line: oklch(0.58 0.12 236 / 0.26);
+  --tone-ink: oklch(0.45 0.1 238);
+}
+.tone-lime {
+  --tone: oklch(0.58 0.12 128);
+  --tone-soft: oklch(0.62 0.13 128 / 0.13);
+  --tone-line: oklch(0.58 0.12 128 / 0.28);
+  --tone-ink: oklch(0.44 0.1 128);
+}
+
+/* 语义色别名：让「待办 / 进行中 / 完成 / 逾期」也有颜色身份 */
+.tone-pending {
+  --tone: oklch(0.66 0.14 74);
+  --tone-soft: oklch(0.72 0.14 74 / 0.15);
+  --tone-line: oklch(0.66 0.14 74 / 0.3);
+  --tone-ink: oklch(0.48 0.11 68);
+}
+.tone-done {
+  --tone: oklch(0.53 0.11 158);
+  --tone-soft: oklch(0.53 0.11 158 / 0.11);
+  --tone-line: oklch(0.53 0.11 158 / 0.26);
+  --tone-ink: oklch(0.41 0.09 158);
+}
+.tone-live {
+  --tone: oklch(0.58 0.12 236);
+  --tone-soft: oklch(0.58 0.12 236 / 0.1);
+  --tone-line: oklch(0.58 0.12 236 / 0.26);
+  --tone-ink: oklch(0.45 0.1 238);
+}
+.tone-overdue {
+  --tone: oklch(0.56 0.17 18);
+  --tone-soft: oklch(0.56 0.17 18 / 0.1);
+  --tone-line: oklch(0.56 0.17 18 / 0.26);
+  --tone-ink: oklch(0.44 0.15 18);
+}
+
+/** 取色用的通用小工具：配合 .tone-* 使用 */
+.tone-text {
+  color: var(--tone-ink, var(--tone));
+}
+.tone-fill {
+  background: var(--tone);
+}
+.tone-surface {
+  background: var(--tone-soft);
+  color: var(--tone-ink, var(--tone));
+  border-color: var(--tone-line);
+}
+
+/** 卡片顶部的一条彩色笔触 */
+.tone-rule {
+  position: relative;
+}
+.tone-rule::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tone), color-mix(in oklch, var(--tone) 20%, transparent));
+}
+
+/** 左侧彩色竖条：课程 / 统计块的强调 */
+.tone-bar {
+  position: relative;
+  overflow: hidden;
+}
+.tone-bar::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--tone);
+  opacity: 0.85;
+}
+
+/** 便签纸角标：角落一块浅色斜切标签 */
+.tape-corner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(
+    225deg,
+    var(--tone-soft) 0%,
+    color-mix(in oklch, var(--tone) 12%, transparent) 50%,
+    transparent 52%
+  );
+  pointer-events: none;
+}
+
+/** 细致点阵：让大面积留白有纸面质感 */
+.dot-grid {
+  background-image: radial-gradient(oklch(0.47 0.125 258 / 0.09) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+}
+
+/** 印章式分数：微微倾斜 + 双线描边 */
+.stamp {
+  border: 1.5px solid currentColor;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px color-mix(in oklch, currentColor 12%, transparent);
+  transform: rotate(-3deg);
+  letter-spacing: 0.02em;
+}
+
+/** 顶栏品牌标：靛蓝到青碧的一笔渐变 */
+.brand-mark {
+  background:
+    radial-gradient(120% 120% at 15% 10%, oklch(0.62 0.11 210) 0%, transparent 58%),
+    linear-gradient(140deg, oklch(0.5 0.135 262) 0%, oklch(0.44 0.12 246) 55%, oklch(0.5 0.1 200) 100%);
+  box-shadow:
+    0 1px 0 0 oklch(1 0 0 / 0.35) inset,
+    0 12px 24px -14px oklch(0.45 0.12 250 / 0.7);
+}
+
+/** 多色纸面背景：冷调纸灰上叠四束柔光，像窗边不同角度的天光 */
+.paper-mesh {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, oklch(0.55 0.13 262 / 0.13), transparent 62%),
+    radial-gradient(880px 460px at 96% 2%, oklch(0.62 0.1 195 / 0.12), transparent 60%),
+    radial-gradient(760px 420px at 78% 96%, oklch(0.78 0.13 78 / 0.1), transparent 62%),
+    radial-gradient(680px 380px at 4% 92%, oklch(0.62 0.12 18 / 0.07), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* ==========================================================================
+   固定像素字号统一放大一档
+   早期界面里散落了大量 9px / 10px / 11px 的说明文字，直接读出偏吃力。
+   这里集中改一处即可覆盖全站，避免逐文件替换遗漏。
+   这些规则不放进 @layer，因此优先级高于 Tailwind 的 utilities 层，
+   保证无论组件样式如何组合，小字号都会被抬到可读区间。
+   ========================================================================== */
+.text-\[9px\] {
+  font-size: 11px;
+}
+.text-\[10px\] {
+  font-size: 12px;
+}
+.text-\[11px\] {
+  font-size: 13px;
+}
+.text-\[13px\] {
+  font-size: 15px;
+}
+.text-\[15px\] {
+  font-size: 17px;
+}
+.text-\[22px\] {
+  font-size: 24px;
+}
+.text-\[42px\] {
+  font-size: 45px;
+}
+.text-\[0\.8rem\] {
+  font-size: 14px;
+}
+.text-\[0\.95em\] {
+  font-size: 1em;
+}
+
+/* 公式降级时的行内上下标（内联样式为主，这里作为兜底） */
+.math-script sup {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: 0.6em;
+  position: relative;
+  top: 0;
+}
+.math-script sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: -0.3em;
+  position: relative;
+  top: 0;
+}
+
+/**
+ * 工作台高度策略：
+ * 视口足够高（桌面正常尺寸）时才锁定整页高度，让左右两栏各自内部滚动；
+ * 浏览器缩放、分屏或小屏导致高度不足时回退为整页滚动，避免固定高度把内容挤扁。
+ */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .workbench-shell {
+    height: 100dvh;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  .workbench-main {
+    min-height: 0;
+    flex: 1 1 0%;
+    overflow-y: auto;
+  }
+  .workbench-panel {
+    height: 100%;
+    min-height: 0;
+  }
+  .workbench-grid {
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+}
+
+/**
+ * 回退（小视口 / 浏览器缩放）时整页滚动，顶栏不能再吸顶悬浮，
+ * 否则下方内容往上滑时会被半透明顶栏压住，看起来像互相遮挡。
+ */
+@media (max-width: 1023px), (max-height: 719px) {
+  .workbench-shell > header {
+    position: static;
+    top: auto;
+  }
+}
+
+/**
+ * 作业列表 / 详情滚动策略（教师端、学生端共用）：
+ * 页面本体永远可以滚动（手机和矮窗口都不会把内容裁掉、也不会滑不动），
+ * 列表与详情各自限高、内部滚动，滑动列表时页面纹丝不动。
+ */
+.workbench-list {
+  max-height: 68dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.workbench-detail {
+  max-height: 76dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 手机：列表占屏少一点，详情交给页面自然滚动，所有信息都能划到 */
+@media (max-width: 1023px) {
+  .workbench-list {
+    max-height: 42dvh;
+  }
+  .workbench-detail {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* 桌面大屏锁视口高度时，高度交给 flex-1，不再额外限高 */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .workbench-list,
+  .workbench-detail {
+    max-height: none;
+  }
+}
+
+
+
+
